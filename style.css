@@ -1,0 +1,515 @@
+/* =========================================
+   1. VARIÁVEIS GLOBAIS
+   ========================================= */
+:root {
+    --cor-verde: #008751;
+    --cor-amarelo: #ffdf00;
+    --cor-vermelho: #E63946;
+    --cor-branco: #FFFFFF;
+    --cor-texto-principal: #333333;
+    --cor-fundo-claro: #f8f9fa;
+
+    --fonte-titulo: 'Merriweather', serif;
+    --fonte-texto: 'Open Sans', sans-serif;
+}
+
+/* =========================================
+   2. RESET E ESTILOS GLOBAIS
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-texto);
+    color: var(--cor-texto-principal);
+    background-color: var(--cor-fundo-claro);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--fonte-titulo);
+    color: var(--cor-verde);
+    margin-bottom: 1rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--cor-verde);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* =========================================
+   3. HEADER E NAVEGAÇÃO
+   ========================================= */
+header {
+    background-color: var(--cor-verde);
+    color: var(--cor-branco);
+    padding: 1rem 0;
+    border-bottom: 4px solid var(--cor-amarelo);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 1.5rem;
+}
+
+header nav ul li a {
+    color: var(--cor-branco);
+    padding-bottom: 5px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+header nav ul li a:hover {
+    color: var(--cor-amarelo);
+    border-bottom: 2px solid var(--cor-amarelo);
+}
+
+header nav ul li a.ativo {
+    font-weight: 700;
+    color: var(--cor-amarelo);
+    border-bottom: 2px solid var(--cor-vermelho);
+}
+
+
+/* =========================================
+   4. CONTEÚDO PRINCIPAL (Hero da Home)
+   ========================================= */
+main {
+    padding-top: 2rem; 
+}
+
+.hero {
+    background-color: var(--cor-branco);
+    text-align: center;
+    padding: 3rem 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+}
+
+.hero figure {
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid #eee;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.hero figcaption {
+    font-size: 0.9rem;
+    color: #777;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+/* =========================================
+   5. RODAPÉ
+   ========================================= */
+footer {
+    background-color: #333;
+    color: var(--cor-branco);
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+footer .redes-sociais {
+    margin-top: 1rem;
+}
+
+footer .redes-sociais a {
+    color: var(--cor-branco);
+    margin: 0 0.75rem;
+    font-size: 1.2rem;
+}
+
+footer .redes-sociais a:hover {
+    color: var(--cor-vermelho);
+}
+/* =========================================
+   6. ESTILOS DE PÁGINA INTERNA 
+   (Cabeçalho comum de História, Personagens, etc.)
+   ========================================= */
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--cor-amarelo);
+}
+
+.page-header h1 {
+    font-size: 2.8rem;
+}
+
+.page-header p {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   7. SEÇÃO: HISTÓRIA (Linha do Tempo)
+   ========================================= */
+.timeline-section {
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+.timeline {
+    position: relative;
+    /* A linha da timeline */
+    border-left: 3px solid var(--cor-verde);
+    padding: 2rem 0;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 2.5rem; /* Espaço do item para a linha */
+}
+
+/* O ponto (círculo) na linha do tempo */
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -11px; /* (largura do ponto / 2) + (largura da borda / 2) */
+    top: 0;
+    width: 20px;
+    height: 20px;
+    background-color: var(--cor-branco);
+    border: 3px solid var(--cor-verde);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-content {
+    background-color: var(--cor-branco);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+}
+
+.timeline-content h3 {
+    color: var(--cor-vermelho); /* Destaque no título do evento */
+}
+
+/* Seção de Mapas e Charges */
+.grid-visuais {
+    display: grid;
+    /* Duas colunas de tamanho igual */
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.grid-visuais figure {
+    border: 1px solid #ddd;
+    padding: 0.5rem;
+    border-radius: 8px;
+    background: var(--cor-branco);
+    text-align: center;
+}
+
+.grid-visuais figcaption {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+
+/* =========================================
+   8. SEÇÃO: PERSONAGENS (Cards)
+   ========================================= */
+.personagens-grid {
+    display: grid;
+    /* * Cria colunas responsivas:
+     * - Tenta encaixar o máximo de colunas com 300px de largura mínima.
+     * - '1fr' faz com que elas cresçam para preencher o espaço.
+     */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.personagem-card {
+    background-color: var(--cor-branco);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden; /* Garante que a imagem não vaze */
+    display: flex;
+    flex-direction: column; /* Organiza o card verticalmente */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.personagem-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.personagem-card img {
+    width: 100%;
+    height: 250px; /* Altura fixa para a imagem */
+    object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+}
+
+.card-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Faz o conteúdo crescer para igualar altura dos cards */
+}
+
+.card-content h3 {
+    margin-bottom: 0.75rem;
+}
+
+.card-content p {
+    flex-grow: 1; /* Empurra o botão para baixo */
+}
+
+/* Botão "Ler mais" */
+.btn-card {
+    display: inline-block;
+    background-color: var(--cor-vermelho);
+    color: var(--cor-branco);
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: 700;
+    margin-top: 1rem; /* Espaço entre o texto e o botão */
+    transition: background-color 0.3s ease;
+}
+
+.btn-card:hover {
+    background-color: #c02b36; /* Um vermelho um pouco mais escuro */
+}
+/* =========================================
+   9. SEÇÃO: DOCUMENTOS
+   ========================================= */
+
+.documento-item {
+    display: flex;
+    background-color: var(--cor-branco);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom: 2rem;
+    overflow: hidden; /* Para o border-radius funcionar na imagem */
+    
+    /* Faz o layout inverter em telas pequenas */
+    flex-wrap: wrap; 
+}
+
+/* Informações do documento (esquerda) */
+.documento-info {
+    flex-basis: 60%; /* Ocupa 60% da largura */
+    flex-grow: 1;
+    padding: 2rem;
+}
+
+/* Preview da imagem (direita) */
+.documento-preview {
+    flex-basis: 40%; /* Ocupa 40% da largura */
+    flex-grow: 1;
+    min-width: 300px; /* Largura mínima para a imagem */
+}
+
+.documento-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cobre a área sem distorcer */
+}
+
+/* Bloco de citação */
+.documento-info blockquote {
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #555;
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+    border-left: 4px solid var(--cor-amarelo);
+}
+
+.documento-links {
+    margin-top: 1.5rem;
+}
+
+/* Botão principal (Verde) */
+.btn-doc {
+    display: inline-block;
+    background-color: var(--cor-verde);
+    color: var(--cor-branco);
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    font-weight: 700;
+    margin-right: 1rem;
+    margin-bottom: 0.5rem; /* Para quebra de linha em telas pequenas */
+    transition: background-color 0.3s ease;
+}
+
+.btn-doc:hover {
+    background-color: #006a41; /* Verde mais escuro */
+}
+
+/* Botão secundário (outline) */
+.btn-doc-secundario {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--cor-verde);
+    border: 2px solid var(--cor-verde);
+    padding: 0.65rem 1.5rem; /* Ajuste fino por causa da borda */
+    border-radius: 5px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-doc-secundario:hover {
+    background-color: var(--cor-verde);
+    color: var(--cor-branco);
+}
+
+/* Ajuste para o layout inverter em telas menores */
+@media (max-width: 768px) {
+    .documento-item {
+        /* Coloca a imagem em cima e o texto embaixo */
+        flex-direction: column-reverse; 
+    }
+}
+/* =========================================
+   10. SEÇÃO: GALERIA
+   ========================================= */
+
+.galeria-grid {
+    display: grid;
+    /* * Cria colunas responsivas:
+     * Tenta encaixar o máximo de colunas com 350px de largura mínima.
+     */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.galeria-item {
+    background-color: var(--cor-branco);
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+    padding: 1rem;
+    text-align: center;
+}
+
+.galeria-item a {
+    display: block;
+    overflow: hidden; /* Importante para o efeito de zoom */
+    border-radius: 4px; /* Arredonda a imagem */
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.4s ease; /* Animação do zoom */
+}
+
+/* Efeito de zoom interativo */
+.galeria-item a:hover img {
+    transform: scale(1.05); /* Aumenta a imagem em 5% */
+}
+
+.galeria-item figcaption {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 1rem;
+    padding: 0 0.5rem;
+}
+/* =========================================
+   11. SEÇÃO: CONTATO (Formulário)
+   ========================================= */
+
+.contato-form-wrapper {
+    max-width: 700px; /* Limita a largura do formulário */
+    margin: 2rem auto; /* Centraliza o formulário na página */
+    background-color: var(--cor-branco);
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block; /* Faz o label ocupar a linha inteira */
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #444;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    font-family: var(--fonte-texto); /* Garante a fonte correta */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fcfcfc;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito de foco (quando o usuário clica no campo) */
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--cor-verde);
+    box-shadow: 0 0 5px rgba(0, 135, 81, 0.3); /* Sombra suave verde */
+}
